@@ -1,0 +1,6 @@
+{
+  "name": "Career HQ",
+  "description": "Comprehensive AI-powered ATS Resume Analyzer, interactive LaTeX Resume Builder, AI Cover Letter Generator, LinkedIn Profile Optimizer, and tailored Job Recommendations with a full Stripe-style subscription flow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
