@@ -229,10 +229,10 @@ export default function JobRecommendations({
                       {/* Top collapsed header block */}
                       <div 
                         onClick={() => setExpandedJobIndex(isOpen ? null : idx)}
-                        className="flex justify-between items-start gap-4 cursor-pointer"
+                        className="flex justify-between items-start gap-4 cursor-pointer min-w-0 w-full"
                       >
-                        <div className="space-y-1">
-                          <h3 className="text-base font-bold text-slate-850 dark:text-white leading-tight">{job.title}</h3>
+                        <div className="space-y-1 min-w-0 flex-grow">
+                          <h3 className="text-base font-bold text-slate-850 dark:text-white leading-tight truncate sm:whitespace-normal">{job.title}</h3>
                           <p className="text-xs text-emerald-500 font-semibold">{job.company}</p>
                           
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400 mt-2 font-medium">

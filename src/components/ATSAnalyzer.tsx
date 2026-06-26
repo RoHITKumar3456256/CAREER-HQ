@@ -331,7 +331,7 @@ export default function ATSAnalyzer({
                   value={resumeText}
                   onChange={(e) => setResumeText(e.target.value)}
                   placeholder="Paste your extracted resume plain text here..."
-                  className="w-full h-64 p-4 bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm outline-none resize-none font-mono"
+                  className="w-full h-48 md:h-64 p-4 bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm outline-none resize-none font-mono"
                 />
               </div>
 
@@ -356,7 +356,7 @@ export default function ATSAnalyzer({
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
                   placeholder="Paste target job listing description, technical requirements, or key qualifications..."
-                  className="w-full h-96 p-4 bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm outline-none resize-none font-sans"
+                  className="w-full h-64 md:h-96 p-4 bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm outline-none resize-none font-sans"
                 />
               </div>
 
@@ -493,7 +493,7 @@ export default function ATSAnalyzer({
                 <span className="w-3 h-3 bg-rose-500 rounded-full"></span>
                 <h2 className="text-xs font-bold text-slate-200 tracking-wide uppercase ml-2">Optimized LaTeX Resume Code</h2>
               </div>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                 <button
                   onClick={handleCopyLaTeX}
                   className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg transition shadow-md cursor-pointer w-full sm:w-auto text-center font-semibold"

@@ -83,6 +83,14 @@ export default function LaTeXBuilder({
   const [activeTab, setActiveTab] = useState<"edit" | "preview">("edit");
   const [isExporting, setIsExporting] = useState(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [zoom, setZoom] = useState<number>(100);
+
+  // Initialize zoom level based on screen width
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setZoom(60);
+    }
+  }, []);
 
   // Load resume details on mount or when userId changes
   useEffect(() => {
@@ -322,10 +330,10 @@ export default function LaTeXBuilder({
         </div>
 
         {/* CTA Controls */}
-        <div className="flex gap-2 bg-slate-100 dark:bg-slate-850 p-1 rounded-xl self-start md:self-center">
+        <div className="flex gap-2 bg-slate-100 dark:bg-slate-850 p-1 rounded-xl w-full md:w-auto md:self-center">
           <button
             onClick={() => setActiveTab("edit")}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition ${
+            className={`flex-1 md:flex-initial px-4 py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition ${
               activeTab === "edit" 
                 ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm" 
                 : "text-slate-500 dark:text-slate-400 hover:text-slate-800"
@@ -335,7 +343,7 @@ export default function LaTeXBuilder({
           </button>
           <button
             onClick={() => setActiveTab("preview")}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition ${
+            className={`flex-1 md:flex-initial px-4 py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition ${
               activeTab === "preview" 
                 ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm" 
                 : "text-slate-500 dark:text-slate-400 hover:text-slate-800"
@@ -709,13 +717,28 @@ export default function LaTeXBuilder({
         {/* Right Side: Academic / LaTeX Style Live PDF Canvas container */}
         <div className={`lg:col-span-6 space-y-6 ${activeTab === "edit" ? "hidden lg:block" : ""}`}>
           <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-            <div className="flex justify-between items-center mb-4">
-              <span className="text-xs text-slate-400 font-bold uppercase tracking-wide">Standard A4 / Letter PDF Live Layout</span>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <div className="space-y-1">
+                <span className="text-xs text-slate-400 font-bold uppercase tracking-wide block">Standard A4 / Letter PDF Live Layout</span>
+                {/* Zoom Slider Controls */}
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase">Zoom:</span>
+                  <input 
+                    type="range" 
+                    min="40" 
+                    max="120" 
+                    value={zoom} 
+                    onChange={(e) => setZoom(Number(e.target.value))} 
+                    className="w-24 h-1 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                  />
+                  <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-850 px-1.5 py-0.5 rounded">{zoom}%</span>
+                </div>
+              </div>
               
               <button
                 onClick={exportPDF}
                 disabled={isExporting}
-                className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-200 text-white font-semibold text-xs rounded-xl transition shadow-md shadow-emerald-500/10 flex items-center gap-2"
+                className="w-full sm:w-auto px-4 py-2 bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-200 text-white font-semibold text-xs rounded-xl transition shadow-md shadow-emerald-500/10 flex items-center justify-center gap-2 min-h-[40px]"
               >
                 {isExporting ? (
                   <>
@@ -732,11 +755,18 @@ export default function LaTeXBuilder({
             </div>
 
             {/* LaTeX Style Canvas */}
-            <div className="border border-slate-100 dark:border-slate-800 rounded-xl overflow-x-auto bg-slate-100 dark:bg-slate-950 p-6 flex justify-center">
+            <div className="border border-slate-100 dark:border-slate-800 rounded-xl overflow-x-auto bg-slate-100 dark:bg-slate-950 p-4 flex justify-start md:justify-center items-start">
               {/* Outer frame matching letter-page width */}
               <div 
                 id="latex-resume-container" 
-                className="letter-page p-12 text-slate-900 font-serif leading-relaxed text-left flex flex-col justify-between"
+                className="letter-page p-12 text-slate-900 font-serif leading-relaxed text-left flex flex-col justify-between flex-shrink-0"
+                style={{
+                  transform: `scale(${zoom / 100})`,
+                  transformOrigin: "top left",
+                  minWidth: "8.5in",
+                  marginBottom: zoom < 100 ? `-${(1 - zoom / 100) * 11}in` : undefined,
+                  marginRight: zoom < 100 ? `-${(1 - zoom / 100) * 8.5}in` : undefined,
+                }}
               >
                 <div>
                   {/* Personal Header */}

@@ -221,7 +221,7 @@ export default function LandingPage({ onStart, onSelectPlan }: LandingPageProps)
             </div>
 
             {/* Pro Tier (Featured) */}
-            <div className="border-2 border-emerald-500 rounded-2xl bg-white shadow-xl relative flex flex-col transform scale-105 z-10">
+            <div className="border-2 border-emerald-500 rounded-2xl bg-white shadow-xl relative flex flex-col transform md:scale-105 my-4 md:my-0 z-10">
               <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
                 Most Popular
               </div>
